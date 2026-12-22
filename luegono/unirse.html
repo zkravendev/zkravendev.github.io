@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Te invitan a una lista · LuegoNo</title>
+    <meta property="og:title" content="Te invitan a una lista de LuegoNo" />
+    <meta property="og:description" content="Ábrelo en el móvil donde tengas la app." />
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <img src="icon.png" alt="" width="112" height="112" />
+        <h1 data-t="title">Te invitan a una lista</h1>
+        <div id="ok">
+          <p class="lead" data-t="lead">
+            Ábrela en el móvil donde tengas LuegoNo. Solo compartiréis esa lista, nunca el resto de
+            tus cosas.
+          </p>
+          <p><a class="button" id="open" href="./" data-t="open">Abrir en LuegoNo</a></p>
+          <div class="box">
+            <p data-t="manual">
+              Si no se abre, entra en la app y ve a Ajustes → Listas compartidas → «Tengo un código»:
+            </p>
+            <p class="code" id="code"></p>
+          </div>
+          <p class="meta" data-t="valid">
+            Vale para una persona y caduca a los 2 días de enviarse. Hace falta una cuenta gratuita.
+          </p>
+        </div>
+        <p class="lead" id="bad" hidden data-t="bad">
+          A este enlace le falta el código. Pide que te lo envíen otra vez.
+        </p>
+      </section>
+
+      <footer>
+        <nav aria-label="Enlaces legales">
+          <a href="./">LuegoNo</a>
+          <a href="privacidad.html" data-t="privacy">Privacidad</a>
+        </nav>
+        <p>© 2026 Zkraven Dev</p>
+      </footer>
+    </main>
+    <script>
+      // El código va detrás de «#»: el navegador no se lo manda al servidor de esta página.
+      const texts = {
+        ca: {
+          title: 'Et conviden a una llista',
+          lead: 'Obre-la al mòbil on tinguis LuegoNo. Només compartireu aquesta llista, mai la resta de les teves coses.',
+          open: 'Obrir a LuegoNo',
+          manual:
+            'Si no s’obre, entra a l’app i ves a Configuració → Llistes compartides → «Tinc un codi»:',
+          valid:
+            'Val per a una persona i caduca 2 dies després d’enviar-se. Cal un compte gratuït.',
+          bad: 'A aquest enllaç li falta el codi. Demana que te’l tornin a enviar.',
+          privacy: 'Privacitat',
+        },
+        en: {
+          title: 'You’re invited to a list',
+          lead: 'Open it on the phone where you have LuegoNo. You’ll only share that list, never the rest of your things.',
+          open: 'Open in LuegoNo',
+          manual: 'If it won’t open, go to Settings → Shared lists → “I have a code” in the app:',
+          valid: 'Works for one person and expires 2 days after being sent. Needs a free account.',
+          bad: 'This link is missing its code. Ask them to send it again.',
+          privacy: 'Privacy',
+        },
+      };
+      const lang = navigator.language.slice(0, 2);
+      if (lang !== 'es') {
+        const chosen = texts[lang] ?? texts.en;
+        document.documentElement.lang = texts[lang] ? lang : 'en';
+        document.title = `${chosen.title} · LuegoNo`;
+        for (const el of document.querySelectorAll('[data-t]')) {
+          el.textContent = chosen[el.dataset.t];
+        }
+      }
+      const show = () => {
+        const code = location.hash.slice(1).toUpperCase();
+        const valid = /^[A-HJ-NP-Z2-9]{12}$/.test(code);
+        document.getElementById('ok').hidden = !valid;
+        document.getElementById('bad').hidden = valid;
+        if (!valid) return;
+        document.getElementById('open').href = `luegono://join?code=${code}`;
+        document.getElementById('code').textContent = code.replace(/(.{4})(?=.)/g, '$1-');
+      };
+      addEventListener('hashchange', show);
+      show();
+    </script>
+  </body>
+</html>
