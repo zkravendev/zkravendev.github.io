@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer" />
     <title>Te invitan a una lista · LuegoNo</title>
     <meta property="og:title" content="Te invitan a una lista de LuegoNo" />
-    <meta property="og:description" content="Ábrelo en el móvil donde tengas la app." />
+    <meta property="og:description" content="Ábrela en la app o en el navegador." />
     <link rel="icon" href="favicon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -18,10 +18,11 @@
         <h1 data-t="title">Te invitan a una lista</h1>
         <div id="ok">
           <p class="lead" data-t="lead">
-            Ábrela en el móvil donde tengas LuegoNo. Solo compartiréis esa lista, nunca el resto de
+            Ábrela en la app o en el navegador. Solo compartiréis esa lista, nunca el resto de
             tus cosas.
           </p>
           <p><a class="button" id="open" href="./" data-t="open">Abrir en LuegoNo</a></p>
+          <p><a id="web" href="app/" data-t="web">Abrir en el navegador, sin instalar nada</a></p>
           <div class="box">
             <p data-t="manual">
               Si no se abre, entra en la app y ve a Ajustes → Listas compartidas → «Tengo un código»:
@@ -50,8 +51,9 @@
       const texts = {
         ca: {
           title: 'Et conviden a una llista',
-          lead: 'Obre-la al mòbil on tinguis LuegoNo. Només compartireu aquesta llista, mai la resta de les teves coses.',
+          lead: 'Obre-la a l’app o al navegador. Només compartireu aquesta llista, mai la resta de les teves coses.',
           open: 'Obrir a LuegoNo',
+          web: 'Obrir al navegador, sense instal·lar res',
           manual:
             'Si no s’obre, entra a l’app i ves a Configuració → Llistes compartides → «Tinc un codi»:',
           valid:
@@ -61,8 +63,9 @@
         },
         en: {
           title: 'You’re invited to a list',
-          lead: 'Open it on the phone where you have LuegoNo. You’ll only share that list, never the rest of your things.',
+          lead: 'Open it in the app or in your browser. You’ll only share that list, never the rest of your things.',
           open: 'Open in LuegoNo',
+          web: 'Open in the browser, nothing to install',
           manual: 'If it won’t open, go to Settings → Shared lists → “I have a code” in the app:',
           valid: 'Works for one person and expires 2 days after being sent. Needs a free account.',
           bad: 'This link is missing its code. Ask them to send it again.',
@@ -85,8 +88,17 @@
         document.getElementById('bad').hidden = valid;
         if (!valid) return;
         document.getElementById('open').href = `luegono://join?code=${code}`;
+        document.getElementById('web').href = `app/join#${code}`;
         document.getElementById('code').textContent = code.replace(/(.{4})(?=.)/g, '$1-');
       };
+      // La app instalable es solo de Android de momento: en lo demás, primero el navegador.
+      if (!/Android/i.test(navigator.userAgent)) {
+        const open = document.getElementById('open');
+        const web = document.getElementById('web');
+        web.className = 'button';
+        open.className = '';
+        open.parentElement.before(web.parentElement);
+      }
       addEventListener('hashchange', show);
       show();
     </script>
