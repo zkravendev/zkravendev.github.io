@@ -18,24 +18,35 @@
 }
 
 :root {
-  --bg: #fbf8f3;
-  --surface: #ffffff;
-  --border: #ece5dc;
-  --text: #2b2622;
-  --muted: #6a615a;
-  --accent: #b5492e;
-  --accent-soft: #fbe3da;
+  --bg: #e8e0cf;
+  --surface: #fbf6ea;
+  --field: #ffffff;
+  --border: #15171b;
+  --line: #d3c7b1;
+  --text: #1e1b22;
+  --muted: #5c5662;
+  --accent: #a3365a;
+  --on-accent: #fff8ec;
+  --accent-soft: #f0cdd2;
+  --danger: #a8322f;
+  --ink: #15171b;
+  --paper: #f1ebdd;
+  --panel: #5e9c8f;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1c1917;
-    --surface: #26221f;
-    --border: #3a342f;
-    --text: #f3eee8;
-    --muted: #a39a92;
-    --accent: #f08a6e;
-    --accent-soft: #3d2a23;
+    --bg: #1b1d22;
+    --surface: #2a2d35;
+    --field: #202329;
+    --border: #08090b;
+    --line: #41454f;
+    --text: #f3ede0;
+    --muted: #b5b0a8;
+    --accent: #e895a8;
+    --on-accent: #2a0d1b;
+    --accent-soft: #4e323c;
+    --danger: #f0958f;
   }
 }
 
@@ -49,7 +60,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.6 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font:
+    400 1.0625rem/1.6 'Nunito',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
 }
 main {
   max-width: 42rem;
@@ -119,7 +136,7 @@ strong {
   width: 7rem;
   height: 7rem;
   border-radius: 1.6rem;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+  border: 3px solid var(--ink);
   margin-bottom: 1.25rem;
 }
 .lead {
@@ -152,8 +169,8 @@ strong {
 }
 .cards li {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 1.1rem;
   padding: 1rem 1.1rem;
   margin: 0;
 }
@@ -170,8 +187,8 @@ strong {
 
 .box {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 1.1rem;
   padding: 1rem 1.25rem 0.25rem;
   margin: 1.5rem 0;
 }
@@ -181,7 +198,7 @@ strong {
 }
 
 footer {
-  border-top: 1px solid var(--border);
+  border-top: 2px solid var(--line);
   margin-top: 3rem;
   padding-top: 1.25rem;
   color: var(--muted);
@@ -197,8 +214,10 @@ footer nav {
 .button {
   display: inline-block;
   background: var(--accent);
-  color: var(--bg);
-  border-radius: 1rem;
+  color: var(--on-accent);
+  border: 2px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 0 var(--border);
   padding: 0.85rem 1.75rem;
   font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
   font-weight: 600;
@@ -210,4 +229,264 @@ footer nav {
   font-size: 1.4rem;
   letter-spacing: 0.06em;
   user-select: all;
+}
+.button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ── Portada ─────────────────────────────────────────────── */
+.home {
+  padding-top: 1rem;
+}
+.home h1 {
+  text-align: center;
+  margin: 1.25rem 0 0.5rem;
+  text-wrap: balance;
+}
+.home .lead {
+  text-align: center;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+  text-wrap: pretty;
+}
+
+/* La viñeta: verde con trama de imprenta, como la foto de perfil. */
+.panel {
+  position: relative;
+  height: 13.5rem;
+  overflow: hidden;
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  border-radius: 1.4rem;
+  color: var(--ink);
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--ink) 24%, transparent 26%) 0 0 / 11px 11px;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(155deg, transparent 45%, #000);
+  mask-image: linear-gradient(155deg, transparent 45%, #000);
+}
+.panel img {
+  position: absolute;
+  right: 4%;
+  bottom: 0.4rem;
+  width: auto;
+  height: 13rem;
+}
+.logo {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 0.8rem;
+  margin: 0;
+  font:
+    600 1.6rem/1 'Fredoka',
+    system-ui,
+    sans-serif;
+}
+.bubble {
+  position: absolute;
+  left: 1.1rem;
+  top: 1.6rem;
+  width: 8.2rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.bubble::before,
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  border: solid transparent;
+  border-right-width: 0;
+}
+.bubble::before {
+  right: -14px;
+  margin-top: -9px;
+  border-width: 9px 0 9px 13px;
+  border-left-color: var(--ink);
+}
+.bubble::after {
+  right: -9px;
+  margin-top: -6px;
+  border-width: 6px 0 6px 10px;
+  border-left-color: var(--paper);
+}
+@media (min-width: 40rem) {
+  .panel {
+    height: 17rem;
+  }
+  .panel img {
+    right: 16%;
+    height: 16rem;
+  }
+  .bubble {
+    left: 16%;
+    top: 3rem;
+    width: 11rem;
+    font-size: 1.25rem;
+  }
+}
+
+.signup {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: 1.4rem;
+  box-shadow: 0 5px 0 var(--border);
+  padding: 1.25rem 1.1rem 1.1rem;
+  scroll-margin: 1rem;
+}
+.signup h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.15rem;
+}
+.signup p {
+  margin-bottom: 0;
+}
+.signup .label {
+  display: block;
+  padding: 0;
+  margin: 1rem 0 0.35rem;
+  font-weight: 700;
+}
+.signup input[type='email'] {
+  display: block;
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.6rem 0.9rem;
+  /* Con menos de 16 px, el iPhone amplía la página al tocar. */
+  font:
+    400 1.0625rem/1.4 'Nunito',
+    system-ui,
+    sans-serif;
+  color: var(--text);
+  background: var(--field);
+  border: 2px solid var(--border);
+  border-radius: 0.9rem;
+}
+.signup input[type='email']::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.signup input:focus-visible,
+.choice input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.signup input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.signup fieldset {
+  border: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  min-width: 0;
+}
+.signup legend.label {
+  margin-top: 0;
+}
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.choice label {
+  position: relative;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 3.1rem;
+  background: var(--field);
+  border: 2px solid var(--border);
+  border-radius: 0.9rem;
+  font-weight: 700;
+}
+.choice input:checked + span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.signup .hint,
+.signup .small {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.signup .small {
+  margin-top: 1rem;
+}
+.signup .error {
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+.check {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  margin-top: 1.1rem;
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+.check input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.signup .button {
+  width: 100%;
+  margin-top: 1.1rem;
+  min-height: 3.4rem;
+  cursor: pointer;
+}
+.signup .button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.done {
+  text-align: center;
+  padding: 1.25rem 0;
+}
+.done:focus {
+  outline: none;
+}
+.done p {
+  margin-top: 0.6rem;
+  text-wrap: balance;
 }

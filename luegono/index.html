@@ -3,52 +3,138 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LuegoNo · Apúntalo ahora, olvídalo después</title>
+    <title>LuegoNo · Tu cerebro ha dimitido</title>
     <meta
       name="description"
-      content="LuegoNo es una app para apuntar al momento las cosas pequeñas que se te ocurren, para que no se te olviden. Android, iPhone y web."
+      content="LuegoNo apunta por tu cerebro: suéltalo en un segundo y te lo recuerda la app. Pronto en Android y iPhone. Déjanos tu correo y te avisamos."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zkravendev.github.io/luegono/" />
+    <meta property="og:title" content="Tu cerebro ha dimitido" />
+    <meta property="og:description" content="LuegoNo apunta por él. Pronto en Android y iPhone." />
+    <meta property="og:image" content="https://zkravendev.github.io/luegono/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#5e9c8f" />
     <link rel="icon" href="favicon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main>
-      <section class="hero">
-        <img src="icon.png" alt="" width="112" height="112" />
-        <h1>LuegoNo</h1>
-        <p class="lead">
-          Apunta al momento lo que se te pasa por la cabeza, para que no se te olvide luego.
-        </p>
-        <p><span class="badge">Pronto en Android y iPhone</span></p>
+    <main class="home">
+      <header class="panel">
+        <p class="logo">LuegoNo</p>
+        <p class="bubble">Yo ya he cumplido.</p>
+        <img
+          src="mascota.svg"
+          alt="Un cerebro con zapatillas y cara de pocas ganas"
+          width="300"
+          height="328"
+        />
+      </header>
+
+      <h1>Tu cerebro ha dimitido</h1>
+      <p class="lead">
+        LuegoNo apunta por él. Suelta lo que se te ocurra en un segundo y ya te lo recuerda la app.
+      </p>
+
+      <section class="signup" id="avisame" aria-labelledby="signup-title">
+        <form id="form" novalidate>
+          <h2 id="signup-title">Avísame cuando salga</h2>
+          <p class="meta">Pronto en Android y iPhone.</p>
+
+          <label class="label" for="correo">Tu correo</label>
+          <input
+            id="correo"
+            name="correo"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            maxlength="254"
+            placeholder="nombre@correo.com"
+            aria-describedby="error-correo"
+            required
+          />
+          <p class="error" id="error-correo" hidden></p>
+
+          <fieldset aria-describedby="error-movil">
+            <legend class="label">Tu móvil</legend>
+            <div class="choice">
+              <label
+                ><input type="radio" name="movil" value="Android" required /><span
+                  >Android</span
+                ></label
+              >
+              <label><input type="radio" name="movil" value="iPhone" /><span>iPhone</span></label>
+            </div>
+          </fieldset>
+          <p class="error" id="error-movil" hidden></p>
+          <p class="hint" id="hint" hidden>
+            Mejor el correo de tu cuenta de Google: con ese podremos invitarte a probarla antes.
+          </p>
+
+          <!-- Las personas no ven esta casilla: si llega rellena, es un programa. -->
+          <div class="trap" aria-hidden="true">
+            <label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="acepto" aria-describedby="error-acepto" required />
+            <span>
+              Quiero que me escribáis cuando salga LuegoNo y, si uso Android, para invitarme a
+              probarla antes. He leído la
+              <a href="privacidad.html#aviso">política de privacidad</a>.
+            </span>
+          </label>
+          <p class="error" id="error-acepto" hidden></p>
+
+          <button class="button" id="send" type="submit">Avísame</button>
+          <p class="error" id="error" role="alert" hidden></p>
+          <p class="small">
+            Tu correo lo guarda Zkraven Dev solo para esto. Para borrarte, escribe a
+            <a
+              href="mailto:zkravendev@gmail.com?subject=Borrar%20mi%20correo%20de%20la%20lista%20de%20LuegoNo"
+              >zkravendev@gmail.com</a
+            >.
+          </p>
+          <noscript>
+            <p class="error">
+              Tu navegador tiene JavaScript apagado. Escríbenos a zkravendev@gmail.com y te
+              apuntamos.
+            </p>
+          </noscript>
+        </form>
+
+        <div id="done" class="done" role="status" tabindex="-1" hidden>
+          <h2>Listo, correo apuntado</h2>
+          <p id="done-text"></p>
+          <p class="meta">Ya puedes olvidarte. De esto nos acordamos nosotros.</p>
+        </div>
       </section>
 
       <ul class="cards">
         <li>
-          <strong>Al instante</strong>
+          <strong>Lo apuntas al momento</strong>
           <span>Abres, escribes y listo. Sin carpetas ni formularios.</span>
         </li>
         <li>
-          <strong>Recordatorios</strong>
-          <span>Si quieres, te avisa en el momento que elijas.</span>
+          <strong>Te avisa cuando tú digas</strong>
+          <span>Esta tarde, mañana o a la hora que elijas. O nunca, y se queda apuntado.</span>
         </li>
         <li>
           <strong>Sin cuenta, si prefieres</strong>
-          <span>Funciona entera sin registrarte. Todo se queda en tu móvil.</span>
+          <span>Funciona sin registrarte y lo que apuntas se queda en tu móvil.</span>
         </li>
         <li>
-          <strong>En todos tus dispositivos</strong>
-          <span>Con una cuenta, tus cosas te siguen del móvil al ordenador.</span>
+          <strong>Con un cerebro de repuesto</strong>
+          <span>Te hace compañía, suelta alguna fresca y se deja vestir.</span>
         </li>
       </ul>
 
       <p>
-        Sin publicidad y sin rastreo en la app. Lo que apuntas es tuyo: no lo vendemos ni lo usamos para nada
-        más. Lo tienes todo explicado en la
-        <a href="privacidad.html">política de privacidad</a>.
-      </p>
-      <p>
-        ¿Dudas o ideas? Escríbenos a
-        <a href="mailto:zkravendev@gmail.com">zkravendev@gmail.com</a>.
+        Sin publicidad y sin rastreo en la app. Lo que apuntas es tuyo: no lo vendemos ni lo usamos
+        para nada más.
       </p>
 
       <footer>
@@ -60,5 +146,102 @@
         <p>© 2026 Zkraven Dev</p>
       </footer>
     </main>
+
+    <script>
+      // La clave es la pública: solo deja añadir un correo, no leer la lista.
+      const API = 'https://vbbanzqgubhuwkueswmq.supabase.co/rest/v1/rpc/apuntarme';
+      const KEY = 'sb_publishable_hY9hkl8nZHapFSy1JqLqXg__dXN06un';
+      // Fecha del texto de privacidad que se acepta al enviar.
+      const PRIVACY = '2026-12-24';
+
+      const $ = (id) => document.getElementById(id);
+      const form = $('form');
+      const fields = form.elements;
+
+      const tell = (id, text) => {
+        $(id).textContent = text;
+        $(id).hidden = !text;
+      };
+      const mark = (name, input, text) => {
+        tell('error-' + name, text);
+        if (text) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      };
+
+      const checks = {
+        correo: () =>
+          /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(fields.correo.value.trim())
+            ? ''
+            : 'Escribe un correo completo, como nombre@correo.com.',
+        movil: () => (fields.movil.value ? '' : 'Elige Android o iPhone.'),
+        acepto: () =>
+          fields.acepto.checked ? '' : 'Marca la casilla para que podamos escribirte.',
+      };
+      const first = (name) => (name === 'movil' ? fields.movil[0] : fields[name]);
+
+      form.addEventListener('change', () => {
+        $('hint').hidden = fields.movil.value !== 'Android';
+        // Un aviso ya puesto se quita en cuanto se arregla.
+        for (const name in checks)
+          if (!$('error-' + name).hidden) mark(name, first(name), checks[name]());
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if ($('send').disabled) return;
+        tell('error', '');
+        let wrong = null;
+        for (const name in checks) {
+          const text = checks[name]();
+          mark(name, first(name), text);
+          if (text && !wrong) wrong = first(name);
+        }
+        if (wrong) return wrong.focus();
+
+        const phone = fields.movil.value;
+        $('send').disabled = true;
+        $('send').textContent = 'Apuntando…';
+        const stop = new AbortController();
+        const timer = setTimeout(() => stop.abort(), 15000);
+        try {
+          const answer = await fetch(API, {
+            method: 'POST',
+            headers: { apikey: KEY, 'content-type': 'application/json' },
+            body: JSON.stringify({
+              correo: fields.correo.value.trim(),
+              movil: phone,
+              acepto: PRIVACY,
+              web: fields.web.value,
+            }),
+            signal: stop.signal,
+          });
+          if (!answer.ok) throw new Error((await answer.json().catch(() => ({}))).message);
+          $('done-text').textContent =
+            phone === 'Android'
+              ? 'Te escribiremos cuando salga LuegoNo para Android. Puede que antes, para invitarte a probarla.'
+              : 'Te escribiremos cuando salga LuegoNo para iPhone.';
+          form.hidden = true;
+          $('done').hidden = false;
+          $('done').focus({ preventScroll: true });
+          $('avisame').scrollIntoView({ block: 'center' });
+        } catch (error) {
+          if (error.message === 'bad_email') {
+            mark('correo', fields.correo, 'Ese correo no parece correcto. Revísalo.');
+            fields.correo.focus();
+          } else {
+            tell(
+              'error',
+              error.message === 'slow_down'
+                ? 'Han llegado muchos correos desde tu conexión. Prueba dentro de una hora.'
+                : 'No se ha podido enviar. Mira si tienes conexión y vuelve a probar.',
+            );
+          }
+        } finally {
+          clearTimeout(timer);
+          $('send').disabled = false;
+          $('send').textContent = 'Avísame';
+        }
+      });
+    </script>
   </body>
 </html>
